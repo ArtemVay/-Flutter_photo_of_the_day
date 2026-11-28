@@ -19,7 +19,7 @@ class _PhotoPageState extends State<PhotoPage> {
   String? _errorMessage;
   PhotoType _animalType = PhotoType.dog;
 
-  Future<void> _fetchPhoto() async {
+    Future<void> _fetchPhoto() async {
     setState(() {
       _isLoading = true;
       _errorMessage = null;
@@ -31,16 +31,13 @@ class _PhotoPageState extends State<PhotoPage> {
       http.Response response;
 
       if (_animalType == PhotoType.dog) {
-        url = 'https://avatars.mds.yandex.net/i?id=a40ef1b8e75cc5bc07b8dd44ac0e44b7_l-4238543-images-thumbs&n=13';
+        url = 'https://dog.ceo/api/breeds/image/random';
         response = await http.get(Uri.parse(url));
-        Map<String, dynamic> data = jsonDecode(
-          response.body,
-        );
+        Map<String, dynamic> data = jsonDecode(response.body);
         _imageUrl = data['message'];
       } else {
-        final random =
-            DateTime.now().millisecondsSinceEpoch;
-        _imageUrl = '';
+        final random = DateTime.now().millisecondsSinceEpoch;
+        _imageUrl = 'https://picsum.photos/seed/$random/800/800';
       }
     } catch (e) {
       _errorMessage = 'Не удалось загрузить фото.\nПроверьте подключение к интернету.';

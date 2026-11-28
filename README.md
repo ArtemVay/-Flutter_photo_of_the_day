@@ -1,17 +1,38 @@
-# photo_of_the_vainbender
+# Лабораторная работа №8. Асинхронность в Dart и Flutter.
+*Изучаем концепцию асинхронного программирования (изучение Future, async/await в Dart). Применяем эти знания во Flutter-приложении, которое загружает случайные фотографии из интернета*
 
-A new Flutter project.
+## 2. Информация об авторе
+**Имя:** *Артём*  
+**Группа:** *ИСП-241*
 
-## Getting Started
+## 3. Стек и версии
+**Dart:** 3.13.3  
+**Flutter:** 3.47.4  
+**платформа:** Windows  
+**Пакет:** http
 
-This project is a starting point for a Flutter application.
+## 4. Скриншот
 
-A few resources to get you started if this is your first Flutter project:
+![Скриншот](img/step2_Vainbender.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## 5. Как запустить
+1. `git clone <url>`
+2. `cd photo_of_the_day`
+3. `flutter pub get`
+4. `flutter run -d chrome`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 6. Что изучили
+
+* Асинхронное программирование в Dart (`Future`, `async/await`)
+* Выполнение HTTP-запросов к внешним API с помощью пакета `http`.
+* Парсинг JSON-данных (`jsonDecode`).
+* Обработка ошибок в асинхронном коде через `try/catch`
+* Управление состояниями UI с помощью `setState()`.
+
+## 7. Ответы на вопросы
+
+1. `Future<T>` - это объект-обещание вернуть значение типа `T` в будущем. В отличие от обычного значения, которое доступно сразу, результат `Future` появляется асинхронно, не блокируя выполнение программы.
+2. `await` приостанавливает выполнение текущей функции до завершения `Future`. Он не блокирует весь поток: Event Loop продолжает работать, интерфейс не зависает, другие задачи выполняются
+3. Первый вызов включает индикатор загрузки и сбрасывает предыдущие данные. Второй (в конце) - выключает индикатор и показывает новый результат (картинку или ошибку).
+4. Передается ссылка на функцию (callback), которая вызовется только при нажатии. Если добавить скобки `_fetchPhoto()`, функция выполнится сразу в момент отрисовки (в `build`), что вызовет ошибку.
+5. `Image.network()` загружает изображение из интернета по URL. `Image.asset()` отображает локальный файл из папки проекта (работает без интернета).
